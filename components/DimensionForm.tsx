@@ -422,9 +422,9 @@ export default function DimensionForm({
           <button type="submit" className="wf-check-button">{journeyMode === "bag" ? "Find airlines" : "Check my bag"} <span aria-hidden="true">→</span></button>
           {submitted && journeyMode === "airline" && !airline && <p className="wf-form-error" role="alert">Select an airline before checking your bag.</p>}
           {!hasPublishedResult && hints.length > 0 && (
-            <aside className="wf-card wf-card--compact mt-4 p-4" aria-label="Before you check">
+            <section className="wf-card wf-card--compact mt-4 p-4" aria-label="Before you check">
               {hints.map((hint) => <p key={hint.contentId}><strong>{hint.title}:</strong> {hint.body}</p>)}
-            </aside>
+            </section>
           )}
         </form>
 
