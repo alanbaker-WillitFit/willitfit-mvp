@@ -685,3 +685,8 @@
     .wf-airline-allowance > div + div { border-top: 0; border-left: 1px solid var(--wf-border); }
   }
 }
+
+/* Design Gold: axe-reported text contrast; retain brand green for non-text accents. */
+.wf-header .wf-wordmark > span, .wf-header .wf-brand small i { color: #137526; }
+.wf-section-heading > a { color: #137526; }
+.wf-runtime-source { color: #46536a; }
