@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Airline } from "@/types";
 
 interface AirlineSelectorProps {
@@ -14,11 +14,12 @@ export default function AirlineSelector({ airlines, value, onChange }: AirlineSe
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const listId = useId();
+  const listRef = useRef<HTMLUListElement>(null);
 
   const filtered = useMemo(() => {
     if (!query.trim()) return airlines;
 
-    const q = query.toLowerCase();
+    const q = query.trim().toLowerCase();
 
     return airlines.filter((a) => {
       const searchable = [
@@ -31,6 +32,11 @@ export default function AirlineSelector({ airlines, value, onChange }: AirlineSe
     });
   }, [airlines, query]);
 
+  useEffect(() => {
+    if (!open) return;
+    listRef.current?.querySelector<HTMLElement>(`[data-option-index="${activeIndex}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [open, activeIndex]);
+
   function selectAirline(airline: Airline) {
     onChange(airline);
     setQuery("");
@@ -40,6 +46,7 @@ export default function AirlineSelector({ airlines, value, onChange }: AirlineSe
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
     if (event.key === "Escape") {
+      event.preventDefault();
       setOpen(false);
       return;
     }
@@ -47,7 +54,7 @@ export default function AirlineSelector({ airlines, value, onChange }: AirlineSe
       event.preventDefault();
       setOpen(true);
       const direction = event.key === "ArrowDown" ? 1 : -1;
-      setActiveIndex((current) => Math.max(0, Math.min(filtered.length - 1, current + direction)));
+      setActiveIndex((current) => !open ? (direction === 1 ? 0 : Math.max(0, filtered.length - 1)) : Math.max(0, Math.min(filtered.length - 1, current + direction)));
       return;
     }
     if (event.key === "Enter" && open && filtered[activeIndex]) {
@@ -82,25 +89,27 @@ export default function AirlineSelector({ airlines, value, onChange }: AirlineSe
             setActiveIndex(0);
             if (value) onChange(null);
           }}
-          onBlur={() => setTimeout(() => setOpen(false), 150)}
+          onBlur={() => setOpen(false)}
         />
       </div>
 
       {open && filtered.length > 0 && (
         <ul
+          ref={listRef}
           id={listId}
           role="listbox"
           className="absolute z-10 mt-2 max-h-96 w-full overflow-y-auto rounded-xl border border-navy-100 bg-white shadow-soft"
         >
-          {filtered.map((airline) => (
+          {filtered.map((airline, index) => (
             <li
               key={airline.airlineId}
-              id={`${listId}-option-${filtered.indexOf(airline)}`}
+              id={`${listId}-option-${index}`}
               role="option"
-              aria-selected={value?.airlineId === airline.airlineId || activeIndex === filtered.indexOf(airline)}
-              className={`wf-interactive flex min-h-12 cursor-pointer items-center justify-between px-4 py-3 font-body text-sm text-navy-700 hover:bg-green-50 ${activeIndex === filtered.indexOf(airline) ? "bg-green-50" : ""}`}
+              data-option-index={index}
+              aria-selected={value?.airlineId === airline.airlineId || activeIndex === index}
+              className={`wf-interactive flex min-h-12 cursor-pointer items-center justify-between px-4 py-3 font-body text-sm text-navy-700 hover:bg-green-50 ${activeIndex === index ? "bg-green-50" : ""}`}
               onMouseDown={(event) => event.preventDefault()}
-              onMouseEnter={() => setActiveIndex(filtered.indexOf(airline))}
+              onMouseEnter={() => setActiveIndex(index)}
               onClick={() => selectAirline(airline)}
             >
                 <span>{airline.airlineName}</span>
