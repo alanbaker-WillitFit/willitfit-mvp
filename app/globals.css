@@ -642,3 +642,29 @@
     .wf-check-button:active, .wf-bag-type:not(:disabled):active { transform: none; }
   }
 }
+
+/* RC6-UX-01: compact mobile entry, existing imagery and brand retained. */
+@layer components {
+  @media (max-width: 767px) {
+    .wf-header { height: 76px; }
+    .wf-mobile-menu { inset-block-start: 76px; }
+    .wf-brand svg { width: 32px; height: 40px; }
+    .wf-brand strong { font-size: 27px; }
+    .wf-home-hero { min-height: 340px; }
+    .wf-home-hero__content { padding-top: 32px; padding-bottom: 64px; }
+    .wf-home-hero h1 { font-size: clamp(36px, 9vw, 45px); }
+    .wf-home-hero p { margin-top: 12px; }
+    .wf-decision-module.has-published-result .wf-result-panel { scroll-margin-top: 86px; }
+    .wf-section-heading { flex-wrap: wrap; gap: 8px; }
+  }
+  .wf-faq summary { min-height: 48px; list-style: none; }
+  .wf-faq summary::-webkit-details-marker { display: none; }
+  .wf-faq summary > span:last-child { flex-shrink: 0; transition: transform var(--wf-duration-fast) var(--wf-ease-standard); }
+  .wf-faq details > a { display: inline-flex; min-height: 44px; align-items: center; }
+  .wf-airline-allowance { border: 1px solid var(--wf-border); border-radius: var(--wf-radius-control); overflow: hidden; }
+  .wf-airline-allowance > div { padding: 16px; min-width: 0; }
+  .wf-airline-allowance > div + div { border-top: 1px solid var(--wf-border); }
+  @media (min-width: 640px) {
+    .wf-airline-allowance > div + div { border-top: 0; border-left: 1px solid var(--wf-border); }
+  }
+}
