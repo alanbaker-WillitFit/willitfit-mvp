@@ -1,0 +1,104 @@
+name: RC6 UX browser evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/rc6-ux-01-assurance]
+    paths: [.github/workflows/rc6-ux-browser.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - candidate: A
+            sha: f386de5c5e2efe17aae180a2d5fff520f20e03b5
+          - candidate: B
+            sha: 966e65e6a6cd45164ea17d0def44a862b9ff4717
+          - candidate: C
+            sha: c31982614ec31e40fbe80b04c3aa80ad587080a5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify and prepare
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ matrix.sha }}"
+          mkdir -p ux-evidence
+          git rev-parse HEAD > ux-evidence/source.txt
+          npm ci
+          npm run build
+      - name: Prepare browser tools outside source tree
+        run: |
+          mkdir -p "$RUNNER_TEMP/ux-tools"
+          cd "$RUNNER_TEMP/ux-tools"
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium webkit
+      - name: Render and inspect
+        shell: bash
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3100 > ux-evidence/server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3100/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3100/ >/dev/null
+          cat > "$RUNNER_TEMP/ux-tools/browser.cjs" <<'JS'
+          const { chromium, webkit, devices } = require('playwright');
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const out = path.resolve(process.cwd(), 'ux-evidence');
+          const profiles = [
+            ['desktop', chromium, { viewport: {width:1440,height:900},deviceScaleFactor:1 }],
+            ['mobile', webkit, {...devices['iPhone 13']}],
+            ['narrow', chromium, { viewport:{width:320,height:720},isMobile:true,hasTouch:true,deviceScaleFactor:1 }]
+          ];
+          (async()=>{
+            let report = [];
+            for(const [name,engine,options] of profiles){
+              const browser=await engine.launch({headless:true});
+              try {
+                const context=await browser.newContext({...options,reducedMotion:'reduce'});
+                const page=await context.newPage();
+                let errors=[];
+                page.on('pageerror',e=>errors.push(String(e)));
+                for(const [route,label] of [['/','home'],['/airlines','airlines'],['/ask','ask']]){
+                  errors=[];
+                  const response=await page.goto('http://127.0.0.1:3100'+route,{waitUntil:'load',timeout:30000});
+                  await page.evaluate(()=>document.fonts.ready);
+                  await page.screenshot({path:path.join(out,name+'-'+label+'.png'),fullPage:true,animations:'disabled'});
+                  await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+                  const axe=await page.evaluate(async()=>await window.axe.run());
+                  const metrics=await page.evaluate(()=>{
+                    const checker=document.querySelector('#checker');
+                    const nav=performance.getEntriesByType('navigation')[0];
+                    return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,checkerTop:checker?.getBoundingClientRect().top??null,loadMs:nav?.loadEventEnd??null};
+                  });
+                  report.push({name,route,http:response?.status(),errors:[...errors],metrics,violations:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))});
+                  fs.writeFileSync(path.join(out,'browser-report.json'),JSON.stringify(report,null,2));
+                }
+                await context.close();
+              } finally { await browser.close(); }
+            }
+            if(report.some(r=>r.http!==200 || r.errors.length)) process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node "$RUNNER_TEMP/ux-tools/browser.cjs"
+      - name: Retain browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rc6-browser-${{ matrix.candidate }}
+          path: ux-evidence/
+          retention-days: 7
