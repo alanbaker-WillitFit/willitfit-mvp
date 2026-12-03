@@ -5,7 +5,7 @@ export default function FAQSection({ items }: { items: FaqItem[] }) {
   if (items.length === 0) return null;
 
   return (
-    <div className="wf-card wf-card--compact divide-y divide-navy-100 p-0">
+    <div className="wf-faq wf-card wf-card--compact divide-y divide-navy-100 p-0">
       {items.map((item, i) => (
         <details key={item.question} id={`faq-${i + 1}`} className="group" open={i === 0}>
           <summary aria-controls={`faq-answer-${i}`} className="wf-interactive flex cursor-pointer items-center justify-between px-5 py-4 text-left font-body text-sm font-semibold text-navy-700">
