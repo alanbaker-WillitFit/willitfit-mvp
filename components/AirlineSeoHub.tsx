@@ -29,8 +29,8 @@ export default function AirlineSeoHub({ airline, tips }: AirlineSeoHubProps) {
           designed to help travellers spot oversize bags before they reach the gate.
         </p>
 
-        <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-          {hasCabin && <div className="rounded-2xl border border-navy-100 bg-white p-4">
+        <dl className="wf-airline-allowance mt-5 grid sm:grid-cols-2">
+          {hasCabin && <div className="">
             <dt className="font-heading text-sm font-semibold text-navy-700">
               Cabin bag size
             </dt>
@@ -44,7 +44,7 @@ export default function AirlineSeoHub({ airline, tips }: AirlineSeoHubProps) {
             )}
           </div>}
 
-          {hasPersonal && <div className="rounded-2xl border border-navy-100 bg-white p-4">
+          {hasPersonal && <div className="">
             <dt className="font-heading text-sm font-semibold text-navy-700">
               Personal item size
             </dt>
