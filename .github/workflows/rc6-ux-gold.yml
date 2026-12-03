@@ -1,0 +1,149 @@
+name: RC6 Design Gold qualification
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/rc6-ux-01-assurance]
+    paths: [.github/workflows/rc6-ux-gold.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - candidate: D
+            sha: c3932c9cbef632cbaa53753155673238b04aabca
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify and prepare
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ matrix.sha }}"
+          mkdir -p ux-evidence
+          git rev-parse HEAD > ux-evidence/source.txt
+          npm ci
+          npm run type-check
+          npm run lint
+          npm test
+          npm run build
+      - name: Prepare browser tools outside source tree
+        run: |
+          mkdir -p "$RUNNER_TEMP/ux-tools"
+          cd "$RUNNER_TEMP/ux-tools"
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium webkit
+      - name: Render and inspect
+        shell: bash
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3100 > ux-evidence/server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3100/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3100/ >/dev/null
+          cat > "$RUNNER_TEMP/ux-tools/browser.cjs" <<'JS'
+          const { chromium, webkit, devices } = require('playwright');
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const out = path.resolve(process.cwd(), 'ux-evidence');
+          const profiles = [
+            ['desktop', chromium, { viewport: {width:1440,height:900},deviceScaleFactor:1 }],
+            ['mobile', webkit, {...devices['iPhone 13']}],
+            ['narrow', chromium, { viewport:{width:320,height:720},isMobile:true,hasTouch:true,deviceScaleFactor:1 }]
+          ];
+          (async()=>{
+            let report = [], interactions = [];
+            for(const [name,engine,options] of profiles){
+              const browser=await engine.launch({headless:true});
+              try {
+                const context=await browser.newContext({...options,reducedMotion:'reduce'});
+                const page=await context.newPage();
+                let errors=[];
+                page.on('pageerror',e=>errors.push(String(e)));
+                for(const [route,label] of [['/','home'],['/airlines','airlines'],['/ask','ask']]){
+                  errors=[];
+                  const response=await page.goto('http://127.0.0.1:3100'+route,{waitUntil:'load',timeout:30000});
+                  await page.evaluate(()=>document.fonts.ready);
+                  await page.screenshot({path:path.join(out,name+'-'+label+'.png'),fullPage:true,animations:'disabled'});
+                  await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+                  const axe=await page.evaluate(async()=>await window.axe.run());
+                  const metrics=await page.evaluate(()=>{
+                    const checker=document.querySelector('#checker');
+                    const nav=performance.getEntriesByType('navigation')[0];
+                    return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,checkerTop:checker?.getBoundingClientRect().top??null,loadMs:nav?.loadEventEnd??null};
+                  });
+                  report.push({name,route,http:response?.status(),errors:[...errors],metrics,violations:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))});
+                  fs.writeFileSync(path.join(out,'browser-report.json'),JSON.stringify(report,null,2));
+                }
+                await page.goto('http://127.0.0.1:3100/',{waitUntil:'load'});
+                const check = async (label, fn) => {
+                  try { await fn(); interactions.push({name,label,pass:true}); }
+                  catch(e) { interactions.push({name,label,pass:false,error:String(e)}); }
+                  fs.writeFileSync(path.join(out,'interactions.json'),JSON.stringify(interactions,null,2));
+                };
+                const assert = (ok,message) => { if(!ok) throw Error(message); };
+                await check('airline keyboard selection',async()=>{
+                  const input=page.getByRole('combobox',{name:'Airline'});
+                  await input.fill('  Ryanair  ');
+                  await page.getByRole('option').first().waitFor();
+                  await input.press('Enter');
+                  assert(/ryanair/i.test(await input.inputValue()),'selection not retained');
+                });
+                await check('repeat journey preserves dimensions',async()=>{
+                  await page.locator('#heightCm').fill('42');
+                  await page.getByRole('button',{name:'Check one airline'}).click();
+                  assert(await page.locator('#heightCm').inputValue()==='42','dimension reset');
+                });
+                await check('reverse checker and result focus',async()=>{
+                  await page.getByRole('button',{name:'Find airlines for my bag'}).click();
+                  await page.locator('#heightCm').fill('40');
+                  await page.locator('#widthCm').fill('20');
+                  await page.locator('#depthCm').fill('20');
+                  await page.getByRole('button',{name:'Find airlines',exact:false}).filter({hasText:/^Find airlines\s*→?$/}).click();
+                  await page.locator('.wf-result-panel').waitFor();
+                  await page.waitForFunction(()=>document.activeElement?.classList.contains('wf-result-panel'));
+                  await page.screenshot({path:path.join(out,name+'-result.png'),fullPage:true});
+                });
+                if(name!=='desktop') await check('mobile menu escape and scroll recovery',async()=>{
+                  await page.getByRole('button',{name:'Open menu'}).click();
+                  await page.locator('#mobile-navigation').waitFor();
+                  await page.keyboard.press('Escape');
+                  await page.locator('#mobile-navigation').waitFor({state:'detached'});
+                  assert(await page.evaluate(()=>document.body.style.overflow)!=='hidden','scroll remains locked');
+                });
+                await check('dialog focus and dismissal',async()=>{
+                  const trigger=page.locator('.wf-essential-card:visible').first();
+                  await trigger.click({timeout:5000});
+                  const dialog=page.getByRole('dialog');
+                  await dialog.waitFor();
+                  assert(await dialog.evaluate(d=>d.contains(document.activeElement)),'focus outside dialog');
+                  await page.keyboard.press('Escape');
+                  await dialog.waitFor({state:'detached'});
+                  await page.waitForFunction(()=>document.activeElement?.classList.contains('wf-essential-card'));
+                });
+                await context.close();
+              } finally { await browser.close(); }
+            }
+            if(report.some(r=>r.http!==200 || r.errors.length || r.metrics.documentWidth>r.metrics.viewport || r.violations.length) || interactions.some(x=>!x.pass)) process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node "$RUNNER_TEMP/ux-tools/browser.cjs"
+      - name: Retain browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rc6-browser-${{ matrix.candidate }}
+          path: ux-evidence/
+          retention-days: 7
