@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { GovernedNavigationItem } from "@/services/navigation";
 import BrandWordmark from "./BrandWordmark";
@@ -47,6 +48,9 @@ function GovernedLink({ item, onNavigate }: { item: GovernedNavigationItem; onNa
 
 export default function Header({ navigationItems }: HeaderProps) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const currentPage = (href: string) => pathname === href ? "page" as const : undefined;
+  useEffect(() => { setOpen(false); }, [pathname]);
   const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -59,9 +63,14 @@ export default function Header({ navigationItems }: HeaderProps) {
         requestAnimationFrame(() => menuButton.current?.focus());
       }
     }
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
+    closeOnDesktop();
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      desktop.removeEventListener("change", closeOnDesktop);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
@@ -71,10 +80,10 @@ export default function Header({ navigationItems }: HeaderProps) {
       <div className="wf-container wf-header__inner">
         <Link href="/" aria-label="WillitFit home" onClick={() => setOpen(false)}><Brand /></Link>
         <nav aria-label="Primary navigation" className="wf-desktop-nav">
-          <Link href="/" aria-current="page"><BrandWordmark /></Link>
-          {LINKS.slice(1, 4).map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
-          <Link href="/tips">Travel Tips</Link>
-          {LINKS.slice(4).map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
+          <Link href="/" aria-current={currentPage("/")}><BrandWordmark /></Link>
+          {LINKS.slice(1, 4).map(([label, href]) => <Link key={label} href={href} aria-current={currentPage(href)}>{label}</Link>)}
+          <Link href="/tips" aria-current={currentPage("/tips")}>Travel Tips</Link>
+          {LINKS.slice(4).map(([label, href]) => <Link key={label} href={href} aria-current={currentPage(href)}>{label}</Link>)}
           {navigationItems.map((item) => <GovernedLink key={item.id} item={item} />)}
         </nav>
         <button ref={menuButton} type="button" className="wf-menu-button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(value => !value)}>
@@ -83,10 +92,10 @@ export default function Header({ navigationItems }: HeaderProps) {
       </div>
       {open && (
         <nav id="mobile-navigation" className="wf-mobile-menu" aria-label="Mobile navigation">
-          <Link href="/" onClick={() => setOpen(false)}><BrandWordmark /></Link>
-          {LINKS.slice(1, 4).map(([label, href]) => <Link key={label} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
-          <Link href="/tips" onClick={() => setOpen(false)}>Travel Tips</Link>
-          {LINKS.slice(4).map(([label, href]) => <Link key={label} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
+          <Link href="/" aria-current={currentPage("/")} onClick={() => setOpen(false)}><BrandWordmark /></Link>
+          {LINKS.slice(1, 4).map(([label, href]) => <Link key={label} href={href} aria-current={currentPage(href)} onClick={() => setOpen(false)}>{label}</Link>)}
+          <Link href="/tips" aria-current={currentPage("/tips")} onClick={() => setOpen(false)}>Travel Tips</Link>
+          {LINKS.slice(4).map(([label, href]) => <Link key={label} href={href} aria-current={currentPage(href)} onClick={() => setOpen(false)}>{label}</Link>)}
           {navigationItems.map((item) => <GovernedLink key={item.id} item={item} onNavigate={() => setOpen(false)} />)}
         </nav>
       )}
