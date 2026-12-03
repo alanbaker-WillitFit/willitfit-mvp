@@ -3,7 +3,7 @@
 import Image from "next/image";
 import React from "react";
 import { createPortal } from "react-dom";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { affiliatePlaceholdersForCategory, TravelEssentialCategory, visibleTravelEssentialCategories } from "@/data/travelEssentials";
 import type { AffiliateSlot } from "@/types";
 import BrandWordmark from "./BrandWordmark";
@@ -19,11 +19,12 @@ export function TravelEssentialsSheet({ category, slots = [], onClose }: {
   const displayedSlots = slots.length > 0 ? slots : affiliatePlaceholdersForCategory(category.slug);
   const titleId = useId();
   const sheetRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    sheetRef.current?.focus();
+    closeRef.current?.focus();
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") { event.preventDefault(); onClose(); return; }
       if (event.key !== "Tab" || !sheetRef.current) return;
@@ -31,8 +32,8 @@ export function TravelEssentialsSheet({ category, slots = [], onClose }: {
       if (focusable.length === 0) { event.preventDefault(); sheetRef.current.focus(); return; }
       const first = focusable[0]!;
       const last = focusable[focusable.length - 1]!;
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      if (event.shiftKey && (document.activeElement === first || !sheetRef.current.contains(document.activeElement) || document.activeElement === sheetRef.current)) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && (document.activeElement === last || !sheetRef.current.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
     }
     document.addEventListener("keydown", onKeyDown);
     return () => {
@@ -42,11 +43,11 @@ export function TravelEssentialsSheet({ category, slots = [], onClose }: {
   }, [onClose]);
 
   const sheet = (
-    <div className="wf-essentials-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <div className="wf-essentials-overlay" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <div ref={sheetRef} className="wf-essentials-sheet" role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
         <header className="wf-essentials-sheet__header">
           <div><strong><BrandWordmark /></strong><small>Know Before You <span>Go.</span></small></div>
-          <button type="button" onClick={onClose} aria-label={`Close ${category.title}`}>&times;</button>
+          <button ref={closeRef} type="button" onClick={onClose} aria-label={`Close ${category.title}`}>&times;</button>
         </header>
         <div className="wf-essentials-sheet__content">
           <h2 id={titleId}>{category.title}</h2>
@@ -79,13 +80,14 @@ export default function TravelEssentials({ variant = "grid", heading = true, slo
 }) {
   const [selected, setSelected] = useState<TravelEssentialCategory | null>(null);
   const originRef = useRef<HTMLButtonElement | null>(null);
-  function close() {
+  const headingId = useId();
+  const close = useCallback(() => {
     setSelected(null);
     requestAnimationFrame(() => originRef.current?.focus());
-  }
+  }, []);
   return (
-    <section className={cn("wf-travel-essentials", `wf-travel-essentials--${variant}`)} aria-labelledby={heading ? `travel-essentials-${variant}` : undefined}>
-      {heading && <h2 id={`travel-essentials-${variant}`}>Travel Essentials</h2>}
+    <section className={cn("wf-travel-essentials", `wf-travel-essentials--${variant}`)} aria-labelledby={heading ? headingId : undefined}>
+      {heading && <h2 id={headingId}>Travel Essentials</h2>}
       <div className="wf-travel-essentials__cards">
         {visibleTravelEssentialCategories.map((category) => (
           <button key={category.id} type="button" className="wf-card wf-essential-card" onClick={(event) => { originRef.current = event.currentTarget; setSelected(category); }} aria-haspopup="dialog">
