@@ -13,7 +13,7 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 
   body {
@@ -65,7 +65,7 @@
   .wf-desktop-nav > a, .wf-desktop-nav > div > button { display: flex; align-items: center; color: var(--wf-navy); font-size: 13px; font-weight: 700; white-space: nowrap; }
   .wf-desktop-nav > a:first-child { color: #168b2c; border-bottom: 2px solid #168b2c; }
   .wf-menu-button { display: none; width: 48px; height: 48px; align-items: center; justify-content: center; flex-direction: column; gap: 6px; color: var(--wf-navy); }
-  .wf-menu-button span { width: 27px; height: 2px; background: currentColor; transition: .2s ease; }
+  .wf-menu-button span { width: 27px; height: 2px; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
   .wf-mobile-menu { position: fixed; inset: 106px 0 0; z-index: 45; overflow: auto; background: white; padding: 18px 28px 40px; }
   .wf-mobile-menu a { display: block; min-height: 52px; border-bottom: 1px solid #e8edf5; padding: 16px 4px; color: var(--wf-navy); font-weight: 700; }
 
@@ -77,7 +77,7 @@
   .wf-home-hero p { max-width: 430px; margin-top: 24px; color: var(--wf-navy); font-size: 20px; font-weight: 650; line-height: 1.55; }
   .wf-home-main { position: relative; z-index: 2; margin-top: -52px; padding-bottom: 72px; }
 
-  .wf-decision-module { width: min(100%, 720px); margin-inline: auto; display: grid; overflow: visible; border: 2px solid transparent; border-radius: 20px; background: white; box-shadow: 0 18px 55px rgba(13,27,61,.16); transition: width .25s ease, border-color .25s ease; }
+  .wf-decision-module { width: min(100%, 720px); margin-inline: auto; display: grid; overflow: visible; border: 2px solid transparent; border-radius: 20px; background: white; box-shadow: 0 18px 55px rgba(13,27,61,.16); transition: border-color .15s ease; }
   .wf-decision-module.is-success, .wf-decision-module.is-warning, .wf-decision-module.is-error { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
   .wf-decision-module.is-success { border-color: #229b2d; }
   .wf-decision-module.is-warning { border-color: var(--wf-amber); }
@@ -186,7 +186,7 @@
   .wf-essentials-sheet__header small { margin-top: 3px; color: #52617d; font-size: 11px; font-weight: 700; }
   .wf-essentials-sheet__header small span { color: var(--wf-green); }
   .wf-essentials-sheet__header button { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; border: 1px solid #ccd6e5; border-radius: 50%; font-size: 29px; line-height: 1; }
-  .wf-essentials-sheet__content { height: calc(100dvh - 104px); overflow-y: auto; padding: 34px 26px; }
+  .wf-essentials-sheet__content { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 34px 26px; }
   .wf-essentials-sheet__content h2 { font-size: 30px; font-weight: 800; }
   .wf-essentials-sheet__content > strong { display: block; margin-top: 30px; font-size: 22px; }
   .wf-essentials-sheet__content p { margin-top: 8px; color: #52617d; line-height: 1.55; }
@@ -390,9 +390,11 @@
     transition: var(--wf-transition-standard);
   }
 
-  .wf-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--wf-card-shadow-hover);
+  @media (hover: hover) and (pointer: fine) {
+    a.wf-card:hover, button.wf-card:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: var(--wf-card-shadow-hover);
+    }
   }
 
   .wf-card--compact { padding: var(--wf-space-card-compact); }
@@ -408,8 +410,8 @@
     transition: var(--wf-transition-standard);
   }
 
-  .wf-interactive:hover {
-    transform: translateY(-1px);
+  @media (hover: hover) and (pointer: fine) {
+    .wf-interactive:hover { transform: translateY(-1px); }
   }
 
   .wf-btn-cta {
@@ -518,7 +520,7 @@
 
   /* D016 — Page-level reveal only. Kept separate from result state machine. */
   .wf-page-reveal {
-    animation: wf-fade-up var(--wf-duration-slow) var(--wf-ease-standard) both;
+    /* Content is immediately available; avoid a page-entry delay. */
   }
 }
 
@@ -620,5 +622,20 @@
       background: transparent;
       backdrop-filter: none;
     }
+  }
+}
+
+/* RC6-UX-01 challenger C: viewport resilience and restrained motion. */
+@layer components {
+  .wf-mobile-menu { overscroll-behavior-y: contain; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+  .wf-essentials-sheet { display: flex; flex-direction: column; max-height: 100dvh; }
+  .wf-essentials-sheet__header { flex: 0 0 auto; padding-top: max(22px, env(safe-area-inset-top)); }
+  .wf-essentials-sheet__content { overscroll-behavior-y: contain; padding-bottom: calc(34px + env(safe-area-inset-bottom)); }
+  @media (hover: none), (pointer: coarse) {
+    .wf-btn-cta:hover { transform: none; }
+    .wf-btn-cta:active { transform: translateY(1px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wf-btn-cta:active, .wf-interactive:hover, a.wf-card:hover, button.wf-card:hover { transform: none; }
   }
 }
