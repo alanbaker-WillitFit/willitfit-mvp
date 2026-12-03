@@ -59,7 +59,7 @@
   .wf-brand > span { display: flex; flex-direction: column; }
   .wf-brand strong { font-family: var(--font-heading, inherit); font-size: 34px; line-height: .96; letter-spacing: -1.5px; }
   .wf-brand strong .wf-wordmark { color: #0D1B3D; }
-  .wf-brand strong .wf-wordmark > span { color: #22C55E; }
+  .wf-brand strong .wf-wordmark > span { color: #137526; }
   .wf-brand small { margin-top: 7px; font-size: 12px; font-weight: 700; }
   .wf-desktop-nav { display: flex; align-items: stretch; align-self: stretch; gap: 26px; }
   .wf-desktop-nav > a, .wf-desktop-nav > div > button { display: flex; align-items: center; color: var(--wf-navy); font-size: 13px; font-weight: 700; white-space: nowrap; }
