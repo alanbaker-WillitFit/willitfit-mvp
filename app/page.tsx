@@ -58,7 +58,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <h1 id="home-heading">Know<br />Before You <span>Go.</span></h1>
           <p>Check personal items, cabin bags and checked bags against official airline rules.</p>
           {homeAlert ? (
-            <aside
+            <section
               className="wf-hero-alert"
               data-level={homeAlert.level}
               style={{ backgroundColor: alertBackground }}
@@ -67,14 +67,14 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               <span className="wf-hero-alert__status">{homeAlert.displayStatus || "Travel update"}</span>
               <strong>{homeAlert.headline}</strong>
               <Link href={homeAlert.articleHref}>More <span aria-hidden="true">→</span></Link>
-            </aside>
+            </section>
           ) : null}
         </div>
       </section>
 
       <div className="wf-home-main wf-container">
         <div className="wf-home-workspace">
-          <main className="wf-home-workspace__main">
+          <div className="wf-home-workspace__main">
             <DimensionForm airlines={airlines} initialAirline={preselectedAirline} notices={notices} hints={hints} affiliateSlots={affiliateSlots} labConfigs={labConfigs} specialBaggageResults={specialBaggageResults} />
 
             {peopleOftenAsk.length > 0 ? (
@@ -136,10 +136,10 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <div><LockIcon /><span><strong>No personal data</strong><small>No sign-up required</small></span></div>
         </section>
             <p className="wf-runtime-source">Runtime source: {source === "sheet" ? "Google Sheets" : "validated local fallback"}.</p>
-          </main>
-          <aside className="wf-affiliate-rail" aria-label="Travel Essentials categories">
+          </div>
+          <div className="wf-affiliate-rail">
             <TravelEssentials variant="rail" slots={affiliateSlots} />
-          </aside>
+          </div>
         </div>
       </div>
     </>
