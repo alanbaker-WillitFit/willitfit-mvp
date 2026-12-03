@@ -92,6 +92,7 @@ export default function DimensionForm({
   const [reverseSubmitted, setReverseSubmitted] = useState(false);
   const [resultKey, setResultKey] = useState(0);
   const resultRef = useRef<HTMLDivElement>(null);
+  const weightRef = useRef<HTMLInputElement>(null);
   const fieldRefs = useRef<Record<typeof FIELDS[number]["key"], HTMLInputElement | null>>({ heightCm: null, widthCm: null, depthCm: null });
 
   const sizingRule = airline && airlineHasBagType(airline, bagType)
@@ -164,6 +165,7 @@ export default function DimensionForm({
     if (!isValid || weightError) {
       const first = FIELDS.find(({ key }) => errors[key]);
       if (first) fieldRefs.current[first.key]?.focus();
+      else if (weightError) weightRef.current?.focus();
       return;
     }
     if (journeyMode === "bag") {
@@ -213,7 +215,7 @@ export default function DimensionForm({
 
   return (
     <div className="wf-primary-journey">
-      <section id="checker" aria-labelledby="decision-module-heading" className={cn("wf-decision-module", state)}>
+      <section id="checker" aria-labelledby="decision-module-heading" className={cn("wf-decision-module", state, hasPublishedResult && "has-published-result")}>
         <form onSubmit={onSubmit} className="wf-checker-panel">
           <div className="wf-checker-title">
             <span className="wf-checker-title__icon" aria-hidden="true">✓</span>
@@ -230,9 +232,9 @@ export default function DimensionForm({
                   aria-pressed={journeyMode === "airline"}
                   className={cn("wf-bag-type", journeyMode === "airline" && "is-selected")}
                   onClick={() => {
+                    if (journeyMode === "airline") return;
+                    invalidate();
                     setJourneyMode("airline");
-                    setReverseResults([]);
-                    setReverseSubmitted(false);
                     setAirline(initialAirline);
                     setFareClass(null);
                     loadDimensions(initialAirline ? checkerPreset(initialAirline, bagType, null) : null);
@@ -246,6 +248,7 @@ export default function DimensionForm({
                   aria-pressed={journeyMode === "bag"}
                   className={cn("wf-bag-type", journeyMode === "bag" && "is-selected")}
                   onClick={() => {
+                    if (journeyMode === "bag") return;
                     setJourneyMode("bag");
                     setAirline(null);
                     setFareClass(null);
@@ -364,7 +367,7 @@ export default function DimensionForm({
                 {weightSupported ? (
                   <div className="wf-dimensions">
                     <label htmlFor="weightKg">Weight
-                      <span><input id="weightKg" value={weightRaw} inputMode="decimal" maxLength={5} autoComplete="off" aria-required={weightRequired} aria-invalid={Boolean(weightTouched && weightError)} aria-describedby={weightTouched && weightError ? "weightKg-error" : "weightKg-limit"} onChange={event => { setWeightRaw(decimalInput(event.target.value)); invalidate(); }} onBlur={() => setWeightTouched(true)} /><i>kg</i></span>
+                      <span><input ref={weightRef} id="weightKg" value={weightRaw} inputMode="decimal" maxLength={5} autoComplete="off" aria-required={weightRequired} aria-invalid={Boolean(weightTouched && weightError)} aria-describedby={weightTouched && weightError ? "weightKg-error" : "weightKg-limit"} onChange={event => { setWeightRaw(decimalInput(event.target.value)); invalidate(); }} onBlur={() => setWeightTouched(true)} /><i>kg</i></span>
                       <small>W</small>
                       {weightTouched && weightError ? <em id="weightKg-error" role="alert">{weightError}</em> : null}
                     </label>
