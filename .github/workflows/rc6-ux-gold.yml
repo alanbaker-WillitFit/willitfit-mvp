@@ -16,7 +16,7 @@ jobs:
       matrix:
         include:
           - candidate: D
-            sha: c3932c9cbef632cbaa53753155673238b04aabca
+            sha: 20efa5036a5caeb908c82e8adcd7c448555a9a44
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,6 +35,44 @@ jobs:
           npm run type-check
           npm run lint
           npm test
+          npm run build
+      - name: Prepare isolated synthetic interaction fixture
+        run: |
+          test ! -e app/ux-test-fixture
+          mkdir -p app/ux-test-fixture
+          cat > app/ux-test-fixture/page.tsx <<'TSX'
+          import DimensionForm from "@/components/DimensionForm";
+          import TravelEssentials from "@/components/TravelEssentials";
+          import type { Airline } from "@/types";
+
+          const fixture: Airline[] = ["Alpha", "Beta"].map((suffix, index) => ({
+            airlineId: "synthetic-" + index,
+            airlineName: "Test Airline " + suffix,
+            slug: "synthetic-" + suffix.toLowerCase(),
+            country: "Synthetic test data",
+            logoUrl: "",
+            personalItem: { heightCm: 45, widthCm: 30, depthCm: 20 },
+            cabinBag: { heightCm: 55, widthCm: 40, depthCm: 23 },
+            weightLimitKg: 10,
+            fareClasses: [],
+            websiteUrl: "",
+            lastUpdated: "",
+            status: "Live",
+            hasCabinBag: true,
+            hasPersonalItem: true,
+            hasCheckedBag: false
+          }));
+          export default function FixturePage() {
+            return <section aria-label="Synthetic CI test fixture">
+              <h1>CI ONLY — synthetic airline records, not travel advice</h1>
+              <div className="wf-home-workspace">
+                <div className="wf-home-workspace__main"><DimensionForm airlines={fixture} /></div>
+                <div className="wf-affiliate-rail"><TravelEssentials variant="rail" /></div>
+              </div>
+            </section>;
+          }
+          TSX
+          printf '%s\n' 'Synthetic component props; disposable CI-only route; no production dataset, credentials or fallback changes.' > ux-evidence/fixture.txt
           npm run build
       - name: Prepare browser tools outside source tree
         run: |
@@ -94,17 +132,39 @@ jobs:
                   fs.writeFileSync(path.join(out,'interactions.json'),JSON.stringify(interactions,null,2));
                 };
                 const assert = (ok,message) => { if(!ok) throw Error(message); };
+                await check('unconfigured runtime fails closed',async()=>{
+                  const input=page.getByRole('combobox',{name:'Airline'});
+                  await input.fill('Test Airline Alpha');
+                  await page.getByText(/No airlines match/).waitFor({timeout:5000});
+                  assert(await page.getByRole('option').count()===0,'synthetic record leaked into normal route');
+                });
+                await page.goto('http://127.0.0.1:3100/ux-test-fixture',{waitUntil:'load'});
                 await check('airline keyboard selection',async()=>{
                   const input=page.getByRole('combobox',{name:'Airline'});
-                  await input.fill('  Ryanair  ');
-                  await page.getByRole('option').first().waitFor();
+                  await input.fill('  Test Airline Alpha  ');
+                  await page.getByRole('option',{name:/Test Airline Alpha/}).waitFor({timeout:5000});
                   await input.press('Enter');
-                  assert(/ryanair/i.test(await input.inputValue()),'selection not retained');
+                  assert(await input.inputValue()==='Test Airline Alpha','selection not retained');
+                });
+                if(name!=='desktop') await check('touch airline selection',async()=>{
+                  const input=page.getByRole('combobox',{name:'Airline'});
+                  await input.fill('Test Airline Beta');
+                  await page.getByRole('option',{name:/Test Airline Beta/}).tap({timeout:5000});
+                  assert(await input.inputValue()==='Test Airline Beta','touch selection not retained');
                 });
                 await check('repeat journey preserves dimensions',async()=>{
                   await page.locator('#heightCm').fill('42');
                   await page.getByRole('button',{name:'Check one airline'}).click();
                   assert(await page.locator('#heightCm').inputValue()==='42','dimension reset');
+                });
+                await check('single airline checker with synthetic allowance',async()=>{
+                  await page.locator('#heightCm').fill('40');
+                  await page.locator('#widthCm').fill('20');
+                  await page.locator('#depthCm').fill('20');
+                  await page.getByRole('button',{name:'Check my bag',exact:false}).click({timeout:5000});
+                  const panel=page.locator('.wf-result-panel');
+                  await panel.waitFor({timeout:5000});
+                  assert(/fits/i.test(await panel.innerText()),'expected fit result absent');
                 });
                 await check('reverse checker and result focus',async()=>{
                   await page.getByRole('button',{name:'Find airlines for my bag'}).click();
@@ -112,7 +172,8 @@ jobs:
                   await page.locator('#widthCm').fill('20');
                   await page.locator('#depthCm').fill('20');
                   await page.getByRole('button',{name:'Find airlines',exact:false}).filter({hasText:/^Find airlines\s*→?$/}).click();
-                  await page.locator('.wf-result-panel').waitFor();
+                  await page.locator('.wf-result-panel').waitFor({timeout:5000});
+                  assert(/2 airlines have a published option/i.test(await page.locator('.wf-result-panel').innerText()),'expected two synthetic matches absent');
                   await page.waitForFunction(()=>document.activeElement?.classList.contains('wf-result-panel'));
                   await page.screenshot({path:path.join(out,name+'-result.png'),fullPage:true});
                 });
