@@ -1,25 +1,22 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import TravelEssentials, { TravelEssentialsSheet } from "@/components/TravelEssentials";
-import { getTravelEssentialCategory, visibleTravelEssentialCategories } from "@/data/travelEssentials";
+import TravelEssentials from "@/components/TravelEssentials";
+import { visibleTravelEssentialCategories } from "@/data/travelEssentials";
 
-describe("Travel Essentials fail-closed framework", () => {
-  it("maps every category control to the correct sheet record", () => {
-    for (const category of visibleTravelEssentialCategories) expect(getTravelEssentialCategory(category.id)).toEqual(category);
+describe("Travel Essentials fail-closed framework (hidden until commercials set)", () => {
+  it("hides all categories when commercials unset", () => {
+    expect(visibleTravelEssentialCategories).toHaveLength(0);
   });
-  it("renders all six category buttons without merchant or affiliate links", () => {
+  it("renders no category buttons and no affiliate/product links", () => {
     const markup = renderToStaticMarkup(<TravelEssentials />);
-    expect((markup.match(/aria-haspopup="dialog"/g) ?? [])).toHaveLength(6);
+    expect((markup.match(/aria-haspopup="dialog"/g) ?? [])).toHaveLength(0);
     expect(markup).not.toMatch(/<a\b|https?:\/\/|£|\$/i);
+    expect(markup).not.toMatch(/Packing Cubes|Power Banks|Travel Adapters|Luggage Scales|Travel Comfort|eSIM/);
   });
-  it("renders the governed empty state and accessible modal contract", () => {
-    const category = visibleTravelEssentialCategories[0]!;
-    const markup = renderToStaticMarkup(<TravelEssentialsSheet category={category} onClose={() => undefined} />);
-    expect(markup).toContain('role="dialog"');
-    expect(markup).toContain('aria-modal="true"');
-    expect((markup.match(/Recommendation coming soon/g) ?? [])).toHaveLength(10);
-    expect(markup).toContain("This governed recommendation slot is ready for a verified product.");
-    expect(markup).not.toMatch(/<a\b|https?:\/\//i);
+  it("does not advertise placeholder products", () => {
+    const markup = renderToStaticMarkup(<TravelEssentials />);
+    expect(markup).not.toMatch(/Recommendation coming soon/);
+    expect(markup).not.toMatch(/verified product/);
   });
 });
