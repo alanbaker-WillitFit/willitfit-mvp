@@ -1,0 +1,918 @@
+{
+  "contractVersion": "1.0.0",
+  "generatedAt": "2026-12-30T11:36:41.908Z",
+  "mappings": [
+    {
+      "airlineId": "RYR",
+      "operationalCode": "FR",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "EZY",
+      "operationalCode": "U2",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "JET2",
+      "operationalCode": "LS",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "WZZ",
+      "operationalCode": "W6",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "BAW",
+      "operationalCode": "BA",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "VLG",
+      "operationalCode": "VY",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "TUI",
+      "operationalCode": "BY",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "KLM",
+      "operationalCode": "KL",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "AFR",
+      "operationalCode": "AF",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "DLH",
+      "operationalCode": "LH",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "EIN",
+      "operationalCode": "EI",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "EWG",
+      "operationalCode": "EW",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "NAX",
+      "operationalCode": "DY",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "TAP",
+      "operationalCode": "TP",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "SWR",
+      "operationalCode": "LX",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "AME",
+      "operationalCode": "AA",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "QA",
+      "operationalCode": "QR",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "UNI",
+      "operationalCode": "UA",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "VA",
+      "operationalCode": "VS",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "EMI",
+      "operationalCode": "EK",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "SA",
+      "operationalCode": "SQ",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "CP",
+      "operationalCode": "CX",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "DEL",
+      "operationalCode": "DL",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-07-31",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "THY",
+      "operationalCode": "TK",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "ETH",
+      "operationalCode": "ET",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "ACA",
+      "operationalCode": "AC",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "CCA",
+      "operationalCode": "CA",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "CSN",
+      "operationalCode": "CZ",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "CES",
+      "operationalCode": "MU",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "ANA",
+      "operationalCode": "NH",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "JAL",
+      "operationalCode": "JL",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "KAL",
+      "operationalCode": "KE",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "SVA",
+      "operationalCode": "SV",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "ETD",
+      "operationalCode": "EY",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "MAS",
+      "operationalCode": "MH",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "THA",
+      "operationalCode": "TG",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "HVN",
+      "operationalCode": "VN",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "GIA",
+      "operationalCode": "GA",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "PAL",
+      "operationalCode": "PR",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "SJX",
+      "operationalCode": "JX",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "CAL",
+      "operationalCode": "CI",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "QFA",
+      "operationalCode": "QF",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "ANZ",
+      "operationalCode": "NZ",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "LAN",
+      "operationalCode": "LA",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "AVA",
+      "operationalCode": "AV",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "AMX",
+      "operationalCode": "AM",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "CMP",
+      "operationalCode": "CM",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "GLO",
+      "operationalCode": "G3",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "AZU",
+      "operationalCode": "AD",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "ARG",
+      "operationalCode": "AR",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "SWA",
+      "operationalCode": "WN",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "ASA",
+      "operationalCode": "AS",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "JBU",
+      "operationalCode": "B6",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "NKS",
+      "operationalCode": "NK",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "FFT",
+      "operationalCode": "F9",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "AAY",
+      "operationalCode": "G4",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "WJA",
+      "operationalCode": "WS",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "TSC",
+      "operationalCode": "TS",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "IBE",
+      "operationalCode": "IB",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "ITY",
+      "operationalCode": "AZ",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "SAS",
+      "operationalCode": "SK",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "FIN",
+      "operationalCode": "AY",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "LOT",
+      "operationalCode": "LO",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "AEE",
+      "operationalCode": "A3",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "ICE",
+      "operationalCode": "FI",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "AFL",
+      "operationalCode": "SU",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "SBI",
+      "operationalCode": "S7",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "SVR",
+      "operationalCode": "U6",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "AIC",
+      "operationalCode": "AI",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "IGO",
+      "operationalCode": "6E",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "SEJ",
+      "operationalCode": "SG",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "AXM",
+      "operationalCode": "AK",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "TGW",
+      "operationalCode": "TR",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "CEB",
+      "operationalCode": "5J",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "VJC",
+      "operationalCode": "VJ",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "CHH",
+      "operationalCode": "HU",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "CSZ",
+      "operationalCode": "ZH",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "CXA",
+      "operationalCode": "MF",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "CDG",
+      "operationalCode": "SC",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "CSC",
+      "operationalCode": "3U",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "CQH",
+      "operationalCode": "9C",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "DKH",
+      "operationalCode": "HO",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "PIA",
+      "operationalCode": "PK",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "BBC",
+      "operationalCode": "BG",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "ALK",
+      "operationalCode": "UL",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "RJA",
+      "operationalCode": "RJ",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "GFA",
+      "operationalCode": "GF",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "OMA",
+      "operationalCode": "WY",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "KAC",
+      "operationalCode": "KU",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "MSR",
+      "operationalCode": "MS",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "RAM",
+      "operationalCode": "AT",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "KQA",
+      "operationalCode": "KQ",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "SAA",
+      "operationalCode": "SA",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "TAR",
+      "operationalCode": "TU",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "MAU",
+      "operationalCode": "MK",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "VOZ",
+      "operationalCode": "VA",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "FJI",
+      "operationalCode": "FJ",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "HAL",
+      "operationalCode": "HA",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "SCX",
+      "operationalCode": "SY",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "MXY",
+      "operationalCode": "MX",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "VXP",
+      "operationalCode": "XP",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "PGT",
+      "operationalCode": "PC",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "TKJ",
+      "operationalCode": "VF",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "ASL",
+      "operationalCode": "JU",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "CTN",
+      "operationalCode": "OU",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "EVA",
+      "operationalCode": "BR",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "AUA",
+      "operationalCode": "OS",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "AAR",
+      "operationalCode": "OZ",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "DTA",
+      "operationalCode": "DT",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "TCV",
+      "operationalCode": "VR",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "ROT",
+      "operationalCode": "RO",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "SEY",
+      "operationalCode": "HM",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "BEL",
+      "operationalCode": "SN",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    },
+    {
+      "airlineId": "BTI",
+      "operationalCode": "BT",
+      "codeType": "IATA",
+      "sourceReference": "Runtime_RC6/02_Airlines",
+      "lastCheckedAt": "2026-08-01",
+      "publicationState": "approved"
+    }
+  ]
+}
