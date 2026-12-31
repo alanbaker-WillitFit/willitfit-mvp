@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-12-30T11:36:41.908Z",
+  "generationId": "rc6-a998e355e7280497",
+  "contractVersion": "1.0.0",
+  "status": "PASS",
+  "countContract": {
+    "airlines": true,
+    "airlineRules": true
+  },
+  "countContractPass": true,
+  "counts": {
+    "airlines": 114,
+    "airlineRules": 464
+  },
+  "minimums": {
+    "airlines": 114,
+    "airlineRules": 425,
+    "airports": 1500,
+    "publishingAirports": 18
+  },
+  "exactCounts": {
+    "airlines": 114,
+    "airlineRules": 464
+  },
+  "dataGaps": {
+    "rulesMissingSizing": [
+      "CP-CAB-20260721-052",
+      "ETD-CHK-20260801-002",
+      "ETD-CHK-20260801-003",
+      "ETD-CHK-20260801-004",
+      "EWG-CHK-20260801-001",
+      "EWG-CHK-20260801-002",
+      "PGT-CHK-20260801-001",
+      "RYR-CHK-20260801-003",
+      "SA-CHK-20260801-001",
+      "SA-CHK-20260801-002",
+      "SA-CHK-20260801-003",
+      "SA-CHK-20260801-004",
+      "TUI-CHK-20260801-001",
+      "TUI-CHK-20260801-002"
+    ],
+    "rulesMissingSizingCount": 14,
+    "airportsMissing": true,
+    "publishingAirportsMissing": true
+  },
+  "outputHashes": {
+    "aliases": "29b045c5fb2eb34792b2ccebb339294da6cf3f8482bfd45f902a737dd1581005",
+    "airlines": "7713462e65162ce709a73e990833934bb32694677360a1661fae6e07b8a335db",
+    "rules": "c87c58bb2745f48c28a38461fa99a7c479bdf17d5b0d82692160b963f3dee033",
+    "pages": "f0bed7a83e85db5510eb008617acb8a1d2dc624bc8609d4653b054f553437085",
+    "airports": "29e36a5041881e09f6c8ee8f3344ccdb24e345c3942f47a4646985e6f6ccdf30",
+    "airportReferences": "29e36a5041881e09f6c8ee8f3344ccdb24e345c3942f47a4646985e6f6ccdf30",
+    "commercial": "b65254e6ff904c2189b9a660440a2b10454e91233921ac6a023733bfe8475fd8"
+  },
+  "errors": [
+    "Rule CP-CAB-20260721-052: invalid Sizing Method \"\"",
+    "Rule CP-CAB-20260721-052: invalid Limit Operator \"\"",
+    "Rule ETD-CHK-20260801-002: invalid Sizing Method \"\"",
+    "Rule ETD-CHK-20260801-002: invalid Limit Operator \"\"",
+    "Rule ETD-CHK-20260801-003: invalid Sizing Method \"\"",
+    "Rule ETD-CHK-20260801-003: invalid Limit Operator \"\"",
+    "Rule ETD-CHK-20260801-004: invalid Sizing Method \"\"",
+    "Rule ETD-CHK-20260801-004: invalid Limit Operator \"\"",
+    "Rule EWG-CHK-20260801-001: invalid Sizing Method \"\"",
+    "Rule EWG-CHK-20260801-001: invalid Limit Operator \"\"",
+    "Rule EWG-CHK-20260801-002: invalid Sizing Method \"\"",
+    "Rule EWG-CHK-20260801-002: invalid Limit Operator \"\"",
+    "Rule PGT-CHK-20260801-001: invalid Sizing Method \"\"",
+    "Rule PGT-CHK-20260801-001: invalid Limit Operator \"\"",
+    "Rule RYR-CHK-20260801-003: invalid Sizing Method \"\"",
+    "Rule RYR-CHK-20260801-003: invalid Limit Operator \"\"",
+    "Rule SA-CHK-20260801-001: invalid Sizing Method \"\"",
+    "Rule SA-CHK-20260801-001: invalid Limit Operator \"\"",
+    "Rule SA-CHK-20260801-002: invalid Sizing Method \"\"",
+    "Rule SA-CHK-20260801-002: invalid Limit Operator \"\"",
+    "Rule SA-CHK-20260801-003: invalid Sizing Method \"\"",
+    "Rule SA-CHK-20260801-003: invalid Limit Operator \"\"",
+    "Rule SA-CHK-20260801-004: invalid Sizing Method \"\"",
+    "Rule SA-CHK-20260801-004: invalid Limit Operator \"\"",
+    "Rule TUI-CHK-20260801-001: invalid Sizing Method \"\"",
+    "Rule TUI-CHK-20260801-001: invalid Limit Operator \"\"",
+    "Rule TUI-CHK-20260801-002: invalid Sizing Method \"\"",
+    "Rule TUI-CHK-20260801-002: invalid Limit Operator \"\"",
+    "airports: 0 below certified minimum 1500",
+    "publishingAirports: 0 below certified minimum 18"
+  ],
+  "warnings": [],
+  "source": "/home/willit/willit-workspace/rc6-reconcile-20261230/runtime-export-20261230.json",
+  "sourceSha256": "d2c19e23a937cfaa7ef88e8ce51759392ee6e383010a164a738d22c2f86f09e1"
+}
